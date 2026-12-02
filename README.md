@@ -11,6 +11,13 @@
 - 질문 28개 **자동 평가**: 지어낸 숫자를 잡아내는 채점기로 실패 원인을 찾아 고침 (최종 27/28, 96%)
 - **누구나 쓰는 웹 서비스**로 배포: https://yeon-salary-agent.streamlit.app (사용성 테스트 동안 비밀번호 없이 열어 둠. 무료 AI 한도 때문에 다시 걸 수 있음)
   — 브랜드명 검색, 업종·지역·규모 필터, 정확도 신호등, 2025년 12개월 퇴사율·직원 수 추이, 비슷한 회사 추천
+- 핵심 계산(연봉 추정 공식, 회사명 매칭, 작은 회사 보정, 채점기)은 **pytest 20개**로 확인 → [8. 실행 방법](#테스트)
+
+**화면 미리보기** (무료 서버가 잠들어 링크가 바로 안 열릴 때를 위한 2026-12-02 캡처)
+
+| 첫 화면 | 회사 검색 결과 (카카오) | 자세한 내용 |
+|---|---|---|
+| ![첫 화면](reports/figures/demo_1_home.jpg) | ![검색 결과](reports/figures/demo_2_search.jpg) | ![자세한 내용](reports/figures/demo_3_detail.jpg) |
 
 ![추정 vs 실제](reports/figures/1_estimate_vs_actual.png)
 ![연봉 구간별 오차](reports/figures/2_error_by_salary_band.png)
@@ -383,6 +390,14 @@ python src/compare_monthly.py 2026           # → reports/monthly_aligned.md
 | 처음 열 때 30초~1분 로딩 | 무료 서버가 잠들었다 깨어남 | 정상. 잠시 기다리면 열린다 |
 | 일부 브라우저에서 `Failed to fetch dynamically imported module` | 화면 부품 파일을 늦게 받음 (앱이 깨어나는 중이거나 네트워크 차단) | 그래프·표는 HTML로 직접 그림. 입력 칸에서 나면 새로고침(Ctrl+F5) |
 | 남의 PC에서 받아 실행하면 꺼짐 | AI 키가 없으면 앱이 바로 종료됐다 | 키 없이도 열리고 AI 질문만 안내 문구 |
+
+### 테스트
+원본 데이터 없이 핵심 계산을 확인한다: 연봉 추정 공식과 보험료 상한(천장), 제외 조건, 회사명 정규화·DART 매칭,
+업종 묶음, 작은 회사 수축 추정, 에이전트 채점기가 지어낸 숫자를 잡는지.
+```
+pip install pytest
+python -m pytest
+```
 
 ### 분석을 처음부터 다시 돌리기
 **환경**: 이 프로젝트는 Windows 스마트 앱 컨트롤이 pandas를 차단해 **WSL Ubuntu**에서 만들었다. 다른 PC에서는 그냥 Python 3.12+ 가상환경이면 된다.
